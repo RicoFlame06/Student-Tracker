@@ -29,21 +29,34 @@ def addStudents():
 
             studentName = input("Student Name: ")
 
-            studentGrade = int(input("Grade: "))
+            
+            if any(char.isdigit() for char in studentName):
+                print("Invalid Name")
+
+            else:
+
+                studentGrade = int(input("Grade: "))
 
 
-            student = [studentName, studentGrade]  # New list to make seperate lists possible inside expenses list
 
-            students.append(student) # New list added to the original list
+                if studentGrade < 0 or studentGrade > 100:
+                    print("Invalid Grade")
 
-            print("Items Added!")
 
-            break
+                else:
+                    student = [studentName, studentGrade]  # New list to make seperate lists possible inside expenses list
+
+                    students.append(student) # New list added to the original list
+
+                    print("Items Added!")
+
+                    break
 
             
         except ValueError:
 
             print("Invalid Input")
+
 
 
 
@@ -84,10 +97,17 @@ def averageGrades():
 
 def highestGrades():
 
+    max = None
+
     for student in students:
 
-        print("Highest Grade: ")
-        print(max(student[1]))
+        if max is None or max < student[1]:
+            max = student[1]
+
+    print("Highest Grade: ")
+    print(student[0])        
+    print(max)
+
 
 
 
